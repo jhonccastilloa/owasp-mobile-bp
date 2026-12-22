@@ -11,10 +11,8 @@ esbuild.build({
   },
   minify: false,
   external: [
-    'chalk',
     'commander',
     'open',
-    'ora',
     'pdfmake',
     'pdfmake/build/pdfmake',
     'pdfmake/build/vfs_fonts',

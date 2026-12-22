@@ -225,6 +225,7 @@ const pdfAutomationTemplate = (
             [{ text: 'Application', style: 'metaKey' }, { text: report.appName, style: 'metaVal' }],
             [{ text: 'Branch', style: 'metaKey' }, { text: report.currentBranch, style: 'metaVal' }],
             [{ text: 'Generated', style: 'metaKey' }, { text: report.generatedAt, style: 'metaVal' }],
+            [{ text: 'Android SDK policy', style: 'metaKey' }, { text: `API ${report.options.androidTargetSdkVersion}`, style: 'metaVal' }],
             [{ text: 'Command', style: 'metaKey' }, { text: report.command, style: 'metaVal' }],
           ],
         },

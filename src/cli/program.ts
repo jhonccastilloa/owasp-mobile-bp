@@ -2,6 +2,7 @@ import { Command, Option } from 'commander';
 import { logger } from '@/utils/logger';
 import { PlatformScope } from '@/types/audit';
 import { CLI_VERSION, DOCUMENTATION_URL } from '@/constants/cli';
+import { DEFAULT_ANDROID_TARGET_SDK_VERSION } from '@/rules/buildGradleRules';
 
 const setVerboseMode = (command: Command) => {
   const globalOptions = command.parent?.opts();
@@ -31,6 +32,11 @@ export const createProgram = (): Command => {
         '--include-dev-dependencies',
         'Analyze devDependencies for vulnerable libraries',
         false
+      )
+      .option(
+        '--android-target-sdk <api>',
+        `Minimum Android SDK policy (default: API ${DEFAULT_ANDROID_TARGET_SDK_VERSION})`,
+        Number
       );
 
   withAuditOptions(
@@ -43,6 +49,7 @@ export const createProgram = (): Command => {
       await verify(options.path, {
         platform: options.platform as PlatformScope,
         includeDevDependencies: options.includeDevDependencies,
+        androidTargetSdkVersion: options.androidTargetSdk,
       });
     })
   );
@@ -57,6 +64,7 @@ export const createProgram = (): Command => {
       await automate(options.path, {
         platform: options.platform as PlatformScope,
         includeDevDependencies: options.includeDevDependencies,
+        androidTargetSdkVersion: options.androidTargetSdk,
       });
     })
   );

@@ -338,8 +338,8 @@ const buildAndroidTasks = (
     platform: 'android',
     risk: 'low',
     manualAction: 'Review android/build.gradle SDK versions manually.',
-    analyze: () => buildGradleAnalyze(currentPath),
-    fix: () => buildGradleFix(currentPath),
+    analyze: () => buildGradleAnalyze(currentPath, options.androidTargetSdkVersion),
+    fix: () => buildGradleFix(currentPath, options.androidTargetSdkVersion),
     collectFiles: async () => [getBuildGradlePath(currentPath)],
   },
   {
@@ -384,7 +384,7 @@ const buildAndroidTasks = (
     collectFiles: async () => [getAndroidManifestPath(currentPath, 'main')],
   },
   {
-    ruleId: 'android.java.logs',
+    ruleId: 'android.java-kotlin.logs',
     platform: 'android',
     risk: 'medium',
     manualAction:
@@ -522,6 +522,7 @@ const buildCommandLine = (currentPath: string, options: AuditOptions) => {
     'owasp-bp automate',
     `--path ${currentPath}`,
     `--platform ${options.platform}`,
+    `--android-target-sdk ${options.androidTargetSdkVersion}`,
     options.includeDevDependencies ? '--include-dev-dependencies' : '',
   ].filter(Boolean);
   return args.join(' ');
@@ -571,6 +572,7 @@ export const automate = async (
     options: {
       platform: options.platform,
       includeDevDependencies: options.includeDevDependencies,
+      androidTargetSdkVersion: options.androidTargetSdkVersion,
     },
     summary: getAutomationSummary(results),
     results,

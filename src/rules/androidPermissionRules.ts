@@ -10,7 +10,7 @@ export const ANDROID_PERMISSION_RULES: Record<string, UserPermission> = {
     ],
     severity: 'E',
     message: 'Acceso a la ubicación aproximada',
-    owaspCategory: 'M1',
+    owaspCategory: 'M6',
   },
 
   ACCESS_FINE_LOCATION: {
@@ -22,7 +22,7 @@ export const ANDROID_PERMISSION_RULES: Record<string, UserPermission> = {
     ],
     severity: 'E',
     message: 'Acceso a la ubicación precisa',
-    owaspCategory: 'M1',
+    owaspCategory: 'M6',
   },
 
   ACCESS_FINGERPRINT_MANAGER: {
@@ -60,7 +60,7 @@ export const ANDROID_PERMISSION_RULES: Record<string, UserPermission> = {
     ],
     severity: 'E',
     message: 'Permiso para acceder a la cámara',
-    owaspCategory: 'M4',
+    owaspCategory: 'M6',
   },
   // HIGH_SAMPLING_RATE_SENSORS: {
   //   requiredDependencies: ["react-native-sensors"],
@@ -110,7 +110,7 @@ export const ANDROID_PERMISSION_RULES: Record<string, UserPermission> = {
     severity: 'E',
     message:
       'A partir del nivel API 33, este permiso no tiene efecto. Reemplazarlo por READ_MEDIA_IMAGES, READ_MEDIA_VIDEO, READ_MEDIA_AUDIO.',
-    owaspCategory: 'M2',
+    owaspCategory: 'M9',
   },
 
   READ_MEDIA_IMAGES: {
@@ -121,7 +121,7 @@ export const ANDROID_PERMISSION_RULES: Record<string, UserPermission> = {
     ],
     severity: 'E',
     message: 'Acceso a imágenes del medio',
-    owaspCategory: 'M2',
+    owaspCategory: 'M9',
   },
 
   READ_PHONE_STATE: {
@@ -187,7 +187,7 @@ export const ANDROID_PERMISSION_RULES: Record<string, UserPermission> = {
     severity: 'E',
     message:
       'Este permiso ya no tiene efecto en versiones de API superiores a 30.',
-    owaspCategory: 'M2',
+    owaspCategory: 'M9',
   },
 
   // WRITE_USE_APP_FEATURE_SURVEY: {
@@ -216,14 +216,14 @@ export const ANDROID_PERMISSION_RULES: Record<string, UserPermission> = {
     severity: 'E',
     message:
       'Se debe reemplazar por ACCESS_BACKGROUND_LOCATION si se requeire acceder a la ubicación en segundo plano',
-    owaspCategory: 'M1',
+    owaspCategory: 'M6',
   },
 
   ACCESS_BACKGROUND_LOCATION: {
     requiredDependencies: ['react-native-geolocation-service'],
     severity: 'E',
     message: 'Acceso a la ubicación en segundo plano',
-    owaspCategory: 'M1',
+    owaspCategory: 'M6',
   },
 
   // MODIFY_AUDIO_SETTINGS: {
@@ -292,7 +292,7 @@ export const ANDROID_PERMISSION_RULES: Record<string, UserPermission> = {
     severity: 'E',
     message:
       'Este permiso esta deprecado, en caso requerirse usar permiso CAMERA',
-    owaspCategory: 'M4',
+    owaspCategory: 'M6',
   },
 
   RECEIVE_SMS: {

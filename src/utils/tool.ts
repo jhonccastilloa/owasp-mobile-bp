@@ -55,39 +55,18 @@ export const validateSeverity = (
 export const linesUpToMatch = (data: string, matchPosition: number) =>
   data.substring(0, matchPosition).split('\n').length;
 
-export const getPercentage = (x: number, y: number) =>
-  transformPercentage(x / y);
-
-export const transformPercentage = (value: number) =>
-  Math.floor(value * 100) / 100;
-
 export const evaluateStatus = (percentage: number) => {
   if (typeof percentage !== 'number' || percentage < 0 || percentage > 100) {
-    return {
-      category: 'Invalid',
-    };
-  }
-  if (percentage >= 90) {
-    return {
-      category: 'Excellent',
-    };
-  } else if (percentage >= 80) {
-    return {
-      category: 'Passed',
-    };
-  } else if (percentage >= 70) {
-    return {
-      category: 'Fair',
-    };
-  } else if (percentage >= 50) {
-    return {
-      category: 'Poor',
-    };
-  } else {
     return {
       category: 'Rejected',
     };
   }
+
+  // The thesis defines a zero-residual-risk acceptance criterion: every
+  // evaluated control must be compliant before the project can pass.
+  return {
+    category: percentage === 100 ? 'Passed' : 'Rejected',
+  };
 };
 
 export const searchFile = async (

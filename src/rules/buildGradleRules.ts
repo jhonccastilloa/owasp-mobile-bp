@@ -1,5 +1,7 @@
 import { GeneralPermission } from '../types/global';
 
+export const DEFAULT_ANDROID_TARGET_SDK_VERSION = 35;
+
 export const BUILD_GRADLE_RULES: Record<string, GeneralPermission> = {
   minSdkVersion: {
     values: ['27'],
@@ -7,10 +9,10 @@ export const BUILD_GRADLE_RULES: Record<string, GeneralPermission> = {
     severity: 'W',
     message:
       'Se usa una versión mínima segura para evitar vulnerabilidades obsoletas en minSdkVersion.',
-    owaspCategory: 'M2',
+    owaspCategory: 'M8',
   },
   compileSdkVersion: {
-    values: ['35'],
+    values: [String(DEFAULT_ANDROID_TARGET_SDK_VERSION)],
     strategy: 'min',
     severity: 'W',
     message:
@@ -18,7 +20,7 @@ export const BUILD_GRADLE_RULES: Record<string, GeneralPermission> = {
     owaspCategory: 'M8',
   },
   targetSdkVersion: {
-    values: ['35'],
+    values: [String(DEFAULT_ANDROID_TARGET_SDK_VERSION)],
     strategy: 'min',
     severity: 'W',
     message:
@@ -26,11 +28,32 @@ export const BUILD_GRADLE_RULES: Record<string, GeneralPermission> = {
     owaspCategory: 'M8',
   },
   buildToolsVersion: {
-    values: ['35.0.0'],
+    values: [`${DEFAULT_ANDROID_TARGET_SDK_VERSION}.0.0`],
     strategy: 'min',
     severity: 'W',
     message:
       'La app se compila con la última versión del SDK en buildToolsVersion, maximizando la seguridad.',
     owaspCategory: 'M8',
   },
+};
+
+export const getBuildGradleRules = (
+  targetSdkVersion = DEFAULT_ANDROID_TARGET_SDK_VERSION
+): Record<string, GeneralPermission> => {
+  const sdkValue = String(targetSdkVersion);
+  return {
+    ...BUILD_GRADLE_RULES,
+    compileSdkVersion: {
+      ...BUILD_GRADLE_RULES.compileSdkVersion,
+      values: [sdkValue],
+    },
+    targetSdkVersion: {
+      ...BUILD_GRADLE_RULES.targetSdkVersion,
+      values: [sdkValue],
+    },
+    buildToolsVersion: {
+      ...BUILD_GRADLE_RULES.buildToolsVersion,
+      values: [`${sdkValue}.0.0`],
+    },
+  };
 };

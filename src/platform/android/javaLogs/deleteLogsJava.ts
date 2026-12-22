@@ -14,7 +14,7 @@ const deleteLogsJava = async (directory: string) => {
 
       if (stats.isDirectory()) {
         await deleteLogsJava(filePath);
-      } else if (file.endsWith('.java')) {
+      } else if (file.endsWith('.java') || file.endsWith('.kt')) {
         const data = await fs.promises.readFile(filePath, 'utf8');
         const { newData, comments } = cleanBlockAndLineComment(data);
         const filteredContent = newData

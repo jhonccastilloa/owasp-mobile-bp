@@ -1,5 +1,5 @@
 import fs from 'fs';
-import { BUILD_GRADLE_RULES } from '@/rules/buildGradleRules';
+import { getBuildGradleRules } from '@/rules/buildGradleRules';
 import { recuperateComments } from '@/utils/tool';
 import {
   buildGradleFixRegex,
@@ -8,12 +8,15 @@ import {
 } from './buildGradleUtils';
 import { isVersionGreaterOrEqual } from '@/utils/version';
 
-const buildGradleFix = async (currentPath: string) => {
+const buildGradleFix = async (
+  currentPath: string,
+  targetSdkVersion?: number
+) => {
   let { buildGradleNoComment, comments } = await getBuildGradleFile(
     currentPath
   );
 
-  Object.entries(BUILD_GRADLE_RULES).forEach(([key, data]) => {
+  Object.entries(getBuildGradleRules(targetSdkVersion)).forEach(([key, data]) => {
     const regex = buildGradleFixRegex(key);
     const value = data.values[0];
     const valueTransform = value.includes('.') ? `"${value}"` : value;

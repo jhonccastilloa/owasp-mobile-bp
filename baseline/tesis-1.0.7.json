@@ -1,0 +1,28 @@
+{
+  "id": "tesis-owasp-bp-1.0.7",
+  "owaspMobileTop10Version": "2024",
+  "androidTargetSdkVersion": 35,
+  "totalRules": 71,
+  "categoryCounts": { "M1": 0, "M2": 47, "M3": 1, "M4": 0, "M5": 2, "M6": 8, "M7": 0, "M8": 8, "M9": 5, "M10": 0 },
+  "androidControls": {
+    "M3": ["android:launchMode"],
+    "M5": ["SSL Pinning", "cleartextTrafficPermitted"],
+    "M6": [
+      "ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION", "ACCESS_FINE_LOCATION_BACKGROUND",
+      "ACCESS_BACKGROUND_LOCATION", "CAMERA_PERMISSION", "CAMERA", "WRITE_CONTACTS",
+      "READ_PHONE_NUMBERS"
+    ],
+    "M8": [
+      "minSdkVersion", "Prevencion contra Tapjacking", "buildToolsVersion", "targetSdkVersion",
+      "ACCESS_FINGERPRINT_MANAGER", "USE_FINGERPRINT", "USE_BIOMETRIC", "Logs en archivos Java y Kotlin"
+    ],
+    "M9": [
+      "READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE", "READ_MEDIA_IMAGES",
+      "android:allowBackup", "android:installLocation"
+    ]
+  },
+  "libraryRules": [
+    "react-native-sms-user-consent:CVE-2021-4438", "react-native-mmkv:CVE-2024-21668", "react-native-reanimated:CVE-2022-24373", "react-native:CVE-2020-1920", "react-native-fast-image:CVE-2020-7696", "react-native-meteor-oauth:CVE-2017-16028", "react-native-baidu-voice-synthesizer:CVE-2016-10697", "react-admin:CVE-2023-25572", "matrix-react-sdk:CVE-2024-42347", "matrix-react-sdk:CVE-2024-47824", "react-pdf:CVE-2024-34342", "react-dashboard:CVE-2023-51843", "react-bootstrap-table:CVE-2021-23398", "react-draft-wysiwyg:CVE-2021-31712", "react-dev-utils:CVE-2021-24033", "boost-for-react-native:noID", "camera-kit-react-native-example:noID", "eng-intern-assessment-react-native:noID", "fantasy-android-react-native:noID", "fantasy-react-native:noID", "intercom-react-native-example:noID", "intercom-react-native.podspec:noID", "mobile-auth-library-react-native:noID", "nlp-react-native:noID", "orion-react-native:noID", "react-native:noID", "react-native-aes-crypto-forked:noID", "react-native-animated-fox:noID", "react-native-baidu-voice-synthesizer:noID", "react-native-blue-crypto:noID", "react-native-camera-kit-example:noID", "react-native-code-push:noID", "react-native-document-picker:noID", "react-native-dual-pedometer:noID", "react-native-fast-image:noID", "react-native-fido-login-api:noID", "react-native-performance-monorepo:noID", "react-native-transparent-video:noID", "react-native-tscodegen/tslint-shared:noID", "react-native-website-monorepo:noID", "react-native-webview:noID", "react-native-wix-engine-main:noID", "@sentry/react-native:noID", "snap-kit-react-native:noID", "stripe-identity-react-native:noID", "stripe-terminal-react-native-dev-app:noID", "tencentcloud-cos-sdk-react-native:noID"
+  ],
+  "reproduction": { "applications": 11, "findings": 61, "automaticallyFixed": 57, "manualM2Findings": 4, "detectionSeconds": 37.45, "automationSeconds": 58.8 }
+}

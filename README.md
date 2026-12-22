@@ -12,11 +12,27 @@ npm install -g owasp-bp
 
 ## Usage
 
-Once installed, you can run the following command to start the security verification:
+Run the commands from the root of the React Native project to be assessed:
 
 ```bash
 owasp-bp verify
+owasp-bp automate
+owasp-bp documentation
 ```
+
+`verify` analyzes the supported Android and iOS controls and generates an
+auditable PDF report. `automate` applies the supported low- and medium-risk
+remediations and reports rules that require manual review, including vulnerable
+third-party dependencies.
+
+Use `--platform android`, `--platform ios`, or `--platform all` to limit the
+scope, and `--include-dev-dependencies` to include development dependencies in
+the vulnerable-library analysis.
+
+Version 1.0.7 uses the thesis Android SDK policy by default. It requires at
+least API 35 for `compileSdkVersion` and `targetSdkVersion`, and Build Tools
+35.0.0 or later. Use `--android-target-sdk <api>` or
+`androidTargetSdkVersion` in `owasp-bp.config.json` to change the policy.
 
 ## More Information
 
@@ -30,6 +46,7 @@ For iOS projects with multiple plist files, you can force which `Info.plist` mus
 ```json
 {
   "hostname": "api.example.com",
-  "iosInfoPlistPath": "ios/MyApp/Info-Production.plist"
+  "iosInfoPlistPath": "ios/MyApp/Info-Production.plist",
+  "androidTargetSdkVersion": 35
 }
 ```

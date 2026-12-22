@@ -41,18 +41,19 @@ const pdfOwaspTemplate = (json: PdfData): TDocumentDefinitions => {
             ],
             margin: [10, 5, 0, 5],
           }));
-        } else if (
-          permission.permission === 'Librerias Vulnerables' &&
-          permission.libraryReports
-        ) {
+        } else if (permission.libraryReports) {
           extraContent = permission.libraryReports.map(extra => ({
             text: [
               { text: 'Librería: ', bold: true },
               { text: `${extra.library}\n` },
               { text: 'Versión: ', bold: true },
               { text: `${extra.version}\n`, style: 'italicStyle' },
+              { text: 'Identificador: ', bold: true },
+              { text: `${extra.vulnId}\n`, style: 'italicStyle' },
               { text: 'Descripción: ', bold: true },
               { text: `${extra.description}\n`, style: 'italicStyle' },
+              { text: 'Fuente: ', bold: true },
+              { text: `${extra.url}\n`, style: 'italicStyle' },
             ],
             margin: [10, 5, 0, 5],
           }));
@@ -136,7 +137,7 @@ const pdfOwaspTemplate = (json: PdfData): TDocumentDefinitions => {
 
       {
         table: {
-          widths: ['33%', '33%', '33%'],
+          widths: ['25%', '25%', '25%', '25%'],
           body: [
             [
               {
@@ -151,8 +152,8 @@ const pdfOwaspTemplate = (json: PdfData): TDocumentDefinitions => {
                 stack: [
                   { text: 'Branch:', style: 'subtitle' },
                   { text: json.currentBranch },
-                  // { text: 'Líneas:', style: 'subtitle', margin: [0, 10, 0, 0] },
-                  // { text: '1000' },
+                  { text: 'Version:', style: 'subtitle', margin: [0, 10, 0, 0] },
+                  { text: json.cliVersion },
                 ],
               },
               {
@@ -164,7 +165,13 @@ const pdfOwaspTemplate = (json: PdfData): TDocumentDefinitions => {
                     style: 'subtitle',
                     margin: [0, 10, 0, 0],
                   },
-                  { text: json.status == 'Rejected' ? 'Not Passed' : 'Passed' },
+                  { text: json.status === 'Passed' ? 'Passed' : 'Not Passed' },
+                ],
+              },
+              {
+                stack: [
+                  { text: 'Android SDK Policy:', style: 'subtitle' },
+                  { text: `API ${json.androidTargetSdkVersion}` },
                 ],
               },
             ],

@@ -26,6 +26,7 @@ import { logger } from '@/utils/logger';
 import { generatePDF } from '@/utils/pdf/pdfGenerator';
 import transformDataForPdf from '@/utils/pdf/transformDataForPdf';
 import { permissionDataToFindings } from '@/utils/report/findings';
+import { CLI_VERSION } from '@/constants/cli';
 
 const ANDROID_FIXED_RULES = new Set([
   'android:allowBackup',
@@ -36,7 +37,7 @@ const ANDROID_FIXED_RULES = new Set([
   'targetSdkVersion',
   'buildToolsVersion',
   'cleartextTrafficPermitted',
-  'Logs en archivos Java',
+  'Logs en archivos Java y Kotlin',
   'Prevencion contra Tapjacking',
   'SSL Pinning',
 ]);
@@ -80,14 +81,15 @@ const asArray = (item: PermissionData | null): PermissionData[] =>
 
 const runAndroidVerification = async (
   currentPath: string,
-  includeDevDependencies: boolean
+  includeDevDependencies: boolean,
+  androidTargetSdkVersion: number
 ): Promise<VerifyOutput> => {
   const permissionData: PermissionData[] = [];
   const findings: Finding[] = [];
   const variants = await resolveAndroidVariants(currentPath);
 
   for (const variant of variants) {
-    const context = await loadAndroidVariantContext(currentPath);
+    const context = await loadAndroidVariantContext(currentPath, variant);
     const [permissions, attributes, networkConfig] = await Promise.all([
       withAnalyzerLog(
         `AndroidManifest Permissions (${variant})`,
@@ -122,14 +124,18 @@ const runAndroidVerification = async (
   const [javaLogsResult, buildGradleResult, vulnerableLibrariesResult, androidSSLPinningResult, tabjackingResult] =
     await Promise.all([
       withAnalyzerLog('Java Logs', () => javaLogsAnalyze(currentPath), null),
-      withAnalyzerLog('Build Gradle', () => buildGradleAnalyze(currentPath), []),
+      withAnalyzerLog(
+        'Build Gradle',
+        () => buildGradleAnalyze(currentPath, androidTargetSdkVersion),
+        []
+      ),
       withAnalyzerLog(
         'Vulnerable Libraries',
         () =>
           vulnerableLibrariesAnalyze(currentPath, {
             includeDevDependencies,
           }),
-        null
+        []
       ),
       withAnalyzerLog('SSL Pinning', () => androidSSLPinningAnalyze(currentPath), null),
       withAnalyzerLog('Tabjacking', () => tabjackingAnalyze(currentPath), null),
@@ -137,7 +143,7 @@ const runAndroidVerification = async (
 
   const globalItems = [
     ...buildGradleResult,
-    ...asArray(vulnerableLibrariesResult),
+    ...vulnerableLibrariesResult,
     ...asArray(tabjackingResult),
     ...asArray(javaLogsResult),
     ...asArray(androidSSLPinningResult),
@@ -152,7 +158,7 @@ const runAndroidVerification = async (
       ANDROID_FIXED_RULES
     ),
     ...permissionDataToFindings(
-      asArray(vulnerableLibrariesResult),
+      vulnerableLibrariesResult,
       'android',
       'global',
       ANDROID_FIXED_RULES
@@ -239,7 +245,8 @@ export const verify = async (
   if (options.platform === 'android' || options.platform === 'all') {
     const androidResult = await runAndroidVerification(
       currentPath,
-      options.includeDevDependencies
+      options.includeDevDependencies,
+      options.androidTargetSdkVersion
     );
     permissionData.push(...androidResult.permissionData);
     findings.push(...androidResult.findings);
@@ -259,6 +266,8 @@ export const verify = async (
     appName: appProject.displayName,
     currentBranch,
     date: formatDate(new Date()),
+    cliVersion: CLI_VERSION,
+    androidTargetSdkVersion: options.androidTargetSdkVersion,
     ...dataForPdf,
   };
 

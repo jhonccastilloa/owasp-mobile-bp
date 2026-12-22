@@ -1,5 +1,26 @@
 # Guía de Seguridad para Aplicaciones Android
 
+## Alcance verificable de OWASP BP 1.0.7
+
+La línea base experimental está versionada en `baseline/tesis-1.0.7.json`.
+Incluye los 24 controles Android del Anexo 1 y las 47 entradas M2 del Anexo 2.
+Cada dependencia vulnerable se reporta como un hallazgo individual M2.
+
+El Score es el promedio de las proporciones de controles en estado OK de las
+categorías evaluadas. El PDF muestra hasta dos decimales. El resultado es
+`Passed` cuando todos los controles evaluados están en estado OK. Si no se
+evaluó ningún control, el PDF muestra `N/A` y el resultado es `Not Passed`.
+
+La herramienta analiza variantes Android que tengan `AndroidManifest.xml`, archivos
+`build.gradle` y `build.gradle.kts` en raíz y módulo, y `libs.versions.toml` con
+claves de SDK convencionales. Los logs se buscan en Java y Kotlin.
+
+El análisis de dependencias usa `package.json`; las dependencias de desarrollo se
+incluyen únicamente con `--include-dev-dependencies`. Las dependencias vulnerables
+se detectan, pero siguen requiriendo actualización o sustitución manual. El análisis
+de SSL pinning requiere un `hostname` configurado para Android y una configuración
+TrustKit existente para iOS.
+
 ### 1. Configuración de `android:allowBackup`  
 Para evitar que los datos de la aplicación se incluyan en copias de seguridad, establecer:
 
@@ -48,11 +69,11 @@ Para evitar vulnerabilidades obsoletas, se recomienda:
 
 Para maximizar la seguridad, se recomienda:
 
-**Salida esperada:** `compileSdkVersion 34`  
+**Salida esperada predeterminada:** `compileSdkVersion 35`, `targetSdkVersion 35` y `buildToolsVersion "35.0.0"` como mínimos
 **Ubicación:** `build.gradle`
 
 **Resumen:**  
-A partir del **31 de agosto de 2024**, todas las **nuevas apps y actualizaciones** deben apuntar a Android 14 (**API level 34**) para poder publicarse en Google Play, con algunas excepciones para Wear OS y Android TV. Las apps existentes deberán apuntar al menos a **Android 13 (API level 33)** para seguir estando disponibles para nuevos usuarios con versiones recientes de Android. Las apps que apunten a API 31 o inferior dejarán de ser visibles para nuevos usuarios con versiones más recientes del sistema. Google ofrece una **extensión hasta el 1 de noviembre de 2024** si necesitas más tiempo para actualizar tu app.  
+La versión 1.0.7 usa API 35 de forma predeterminada, de acuerdo con la política del experimento. Se puede cambiar el nivel con `--android-target-sdk <api>` o con `androidTargetSdkVersion` en `owasp-bp.config.json`.
 
 Actualizar tu `compileSdkVersion` y `targetSdkVersion` a la versión requerida garantiza que tu app cumpla con las mejoras en seguridad, privacidad y rendimiento esperadas por los usuarios y por Google Play.
 

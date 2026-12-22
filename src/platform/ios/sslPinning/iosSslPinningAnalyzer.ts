@@ -14,7 +14,7 @@ const iosSslPinningAnalyze = async (
     permission: 'iOS SSL Pinning',
     severity: 'E',
     message,
-    owaspCategory: 'M4',
+    owaspCategory: 'M5',
     nameFile: trustKitConfigData?.fileName ?? 'ios',
   };
 };

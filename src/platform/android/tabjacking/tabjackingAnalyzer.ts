@@ -17,7 +17,7 @@ const tabjackingAnalyze = async (currentPath: string) => {
     permission: 'Prevencion contra Tapjacking',
     severity: 'E',
     message,
-    owaspCategory: 'M7',
+    owaspCategory: 'M8',
     nameFile: mainActivityPath ? path.basename(mainActivityPath) : 'MainActivity',
   };
   return data;

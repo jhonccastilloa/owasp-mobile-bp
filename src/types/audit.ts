@@ -7,11 +7,13 @@ export interface AuditOptions {
   projectPath: string;
   platform: PlatformScope;
   includeDevDependencies: boolean;
+  androidTargetSdkVersion: number;
 }
 
 export interface AuditCliOptions {
   platform?: PlatformScope;
   includeDevDependencies?: boolean;
+  androidTargetSdkVersion?: number;
 }
 
 export interface OwaspBpConfig {
@@ -19,6 +21,7 @@ export interface OwaspBpConfig {
   platforms?: PlatformScope;
   includeDevDependencies?: boolean;
   iosInfoPlistPath?: string;
+  androidTargetSdkVersion?: number;
 }
 
 export interface Finding {
@@ -95,6 +98,7 @@ export interface AutomationRunReport {
   options: {
     platform: PlatformScope;
     includeDevDependencies: boolean;
+    androidTargetSdkVersion: number;
   };
   summary: AutomationReportSummary;
   results: AutomationRuleResult[];

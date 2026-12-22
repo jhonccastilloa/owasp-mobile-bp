@@ -25,7 +25,7 @@ const searchJavaLogs = async (directory: string): Promise<Report[]> => {
       if (stats.isDirectory()) {
         const nestedReport = await searchJavaLogs(filePath);
         report.push(...nestedReport);
-      } else if (file.endsWith('.java')) {
+      } else if (file.endsWith('.java') || file.endsWith('.kt')) {
         try {
           const data = await fs.promises.readFile(filePath, 'utf8');
           const lines = cleanBlockAndLineComment(data).newData.split('\n');

@@ -41,24 +41,44 @@ const readFileIfExists = async (filePath: string): Promise<string | null> => {
 };
 
 export const resolveAndroidVariants = async (
-  _projectPath: string
+  projectPath: string
 ): Promise<string[]> => {
-  return ['main'];
+  const sourceSetsRoot = getSourceSetsRoot(projectPath);
+  try {
+    const entries = await fs.promises.readdir(sourceSetsRoot, {
+      withFileTypes: true,
+    });
+    const variants = await Promise.all(
+      entries
+        .filter(entry => entry.isDirectory())
+        .map(async entry => {
+          const manifest = getManifestPath(projectPath, entry.name);
+          return (await readFileIfExists(manifest)) !== null ? entry.name : null;
+        })
+    );
+    return [...new Set(['main', ...variants.filter((value): value is string => Boolean(value))])];
+  } catch {
+    return ['main'];
+  }
 };
 
 export const loadAndroidVariantContext = async (
-  projectPath: string
+  projectPath: string,
+  variant: string = 'main'
 ): Promise<AndroidVariantContext> => {
   const mainManifestPath = getManifestPath(projectPath, 'main');
   const mainManifestContent = (await readFileIfExists(mainManifestPath)) ?? '';
-  const variantManifestPath = null;
-  const variantManifestContent = null;
+  const variantManifestPath =
+    variant === 'main' ? null : getManifestPath(projectPath, variant);
+  const variantManifestContent = variantManifestPath
+    ? await readFileIfExists(variantManifestPath)
+    : null;
 
   return {
-    variant: 'main',
+    variant,
     mainManifestPath,
     mainManifestContent,
-    variantManifestPath,
+    variantManifestPath: variantManifestContent === null ? null : variantManifestPath,
     variantManifestContent,
   };
 };

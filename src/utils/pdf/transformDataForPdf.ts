@@ -5,8 +5,18 @@ import {
   PermissionData,
   TransformPdfData,
 } from '@/types/global';
-import { evaluateStatus, getPercentage, transformPercentage } from '../tool';
+import { evaluateStatus } from '../tool';
 import { PermissionStatus } from '@/types/enums';
+
+const percentageFormatter = new Intl.NumberFormat('en', {
+  style: 'percent',
+  maximumFractionDigits: 2,
+});
+
+const formatPercentage = (ratio: number): string => {
+  const label = percentageFormatter.format(ratio);
+  return ratio < 1 && label === '100%' ? '>99.99%' : label;
+};
 
 const transformDataForPdf = (data: PermissionData[]): TransformPdfData => {
   const groupedPermissions = data.reduce((obj: PdfDataPermission, item) => {
@@ -26,29 +36,22 @@ const transformDataForPdf = (data: PermissionData[]): TransformPdfData => {
 
   const groupedPermissionsWithPercentage = Object.entries(
     groupedPermissions
-  ).map(([permission, object]) => {
-    const contJustifyPermission = object.permissions.filter(
+  ).map(([category, group]) => {
+    const compliantCount = group.permissions.filter(
       ({ status }) => PermissionStatus.OK === status
     ).length;
-    const percentageJustified = getPercentage(
-      contJustifyPermission,
-      object.permissions.length
-    );
+    const percentageJustified = compliantCount / group.permissions.length;
     sumPercentage += percentageJustified;
-    const newPermission: PdfDataPer = {
-      ...object,
+    const scoredGroup: PdfDataPer = {
+      ...group,
       percentageJustified,
-      percentageJustifiedLabel: `${Math.trunc(
-        transformPercentage(percentageJustified) * 100
-      )}%`,
+      percentageJustifiedLabel: formatPercentage(percentageJustified),
     };
-    return [permission, newPermission] as const;
+    return [category, scoredGroup] as const;
   });
 
-  const totalPercentage = getPercentage(
-    sumPercentage,
-    groupedPermissionsWithPercentage.length
-  );
+  const categoryCount = groupedPermissionsWithPercentage.length;
+  const totalPercentage = categoryCount > 0 ? sumPercentage / categoryCount : 0;
   groupedPermissionsWithPercentage.sort((a, b) => {
     const numA = parseInt(a[0].replace('M', ''), 10);
     const numB = parseInt(b[0].replace('M', ''), 10);
@@ -58,9 +61,8 @@ const transformDataForPdf = (data: PermissionData[]): TransformPdfData => {
   return {
     status: evaluateStatus(totalPercentage * 100).category,
     percentage: totalPercentage,
-    percentageLabel: `${Math.trunc(
-      transformPercentage(totalPercentage) * 100
-    )}%`,
+    percentageLabel:
+      categoryCount > 0 ? formatPercentage(totalPercentage) : 'N/A',
     owasp: Object.fromEntries(groupedPermissionsWithPercentage),
   };
 };

@@ -28,22 +28,22 @@ const javaLogsAnalyze = async (currentPath: string) => {
     status = javaLogsFound.length === 0;
     message =
       javaLogsFound.length === 0
-        ? 'No se encontraron logs en archivos Java.'
-        : `Se detectaron ${javaLogsFound.length} archivo(s) con logs Java aunque ShieldSDK está presente.`;
+        ? 'No se encontraron logs en archivos Java ni Kotlin.'
+        : `Se detectaron ${javaLogsFound.length} archivo(s) con logs Java o Kotlin aunque ShieldSDK está presente.`;
   } else {
     const proguard = verifyProguardConfig(currentPath, {});
     status = proguard.status && javaLogsFound.length === 0;
     if (javaLogsFound.length === 0) {
       message = proguard.message;
     } else {
-      message = `Se detectaron ${javaLogsFound.length} archivo(s) con logs Java. ${proguard.message}`;
+      message = `Se detectaron ${javaLogsFound.length} archivo(s) con logs Java o Kotlin. ${proguard.message}`;
     }
   }
 
   const data: PermissionData = {
     numLine: null,
     status: status ? PermissionStatus.OK : PermissionStatus.ERROR,
-    permission: 'Logs en archivos Java',
+    permission: 'Logs en archivos Java y Kotlin',
     severity: 'E',
     message,
     owaspCategory: 'M8',

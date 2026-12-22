@@ -50,6 +50,8 @@ export interface PdfData extends TransformPdfData {
   date: string;
   appName: string;
   currentBranch: string;
+  cliVersion: string;
+  androidTargetSdkVersion: number;
 }
 
 export type PdfDataPermission = Record<string, PdfDataPer>;

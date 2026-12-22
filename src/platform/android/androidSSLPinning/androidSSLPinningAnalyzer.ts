@@ -14,7 +14,7 @@ const androidSSLPinningAnalyze = async (
     permission: 'SSL Pinning',
     severity: 'E',
     message,
-    owaspCategory: 'M4',
+    owaspCategory: 'M5',
     nameFile: fileName ?? '',
   };
   return data;

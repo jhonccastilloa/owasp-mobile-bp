@@ -3,3 +3,5 @@
 
 # Incluir la carpeta dist/
 !dist/
+!baseline/
+!baseline/**
